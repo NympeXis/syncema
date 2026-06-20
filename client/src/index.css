@@ -177,3 +177,51 @@ body {
   background: var(--primary);
   border-radius: 4px;
 }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-size: 1.5rem;
+  }
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links > div {
+    flex-direction: column;
+    align-items: flex-start !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    width: 100%;
+    gap: 1rem;
+  }
+  .container {
+    padding: 1rem;
+  }
+  .watch-party-container {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  .watch-party-poster {
+    height: 300px !important;
+  }
+  .movies-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)) !important;
+  }
+}

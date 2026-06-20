@@ -1,12 +1,13 @@
 import React, { useContext } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Navigation, Users, Trophy, User, Compass } from 'lucide-react';
+import { Navigation, Users, Trophy, User, Compass, Menu, X } from 'lucide-react';
 import { AuthContext } from '../AuthContext';
 import { useTranslation } from 'react-i18next';
 
 export default function Navbar() {
   const { user, logout } = useContext(AuthContext);
   const { t, i18n } = useTranslation();
+  const [menuOpen, setMenuOpen] = React.useState(false);
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'tr' ? 'en' : 'tr';
@@ -17,10 +18,19 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <NavLink to="/" className="nav-brand">
-        🎬 Syncema
-      </NavLink>
-      <div className="nav-links">
+      <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+        <NavLink to="/" className="nav-brand">
+          🎬 Syncema
+        </NavLink>
+        <button 
+          className="btn mobile-menu-btn" 
+          style={{ display: 'none', background: 'transparent', padding: '0.5rem' }} 
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+      <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
         <NavLink to="/discover" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Compass size={18} /> {t('navbar.discover')}

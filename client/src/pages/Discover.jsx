@@ -86,6 +86,7 @@ export default function Discover() {
         <img 
           src={`https://image.tmdb.org/t/p/w500${currentMovie.poster_path}`} 
           alt={currentMovie.title} 
+          className="watch-party-poster"
           style={{ width: '100%', borderRadius: '12px', height: '550px', objectFit: 'cover' }}
         />
         <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem', background: 'rgba(0,0,0,0.7)', padding: '1rem', borderRadius: '12px', backdropFilter: 'blur(5px)' }}>

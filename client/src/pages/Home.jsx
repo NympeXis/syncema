@@ -18,7 +18,7 @@ export default function Home() {
         {t('home.desc')}
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '2rem' }}>
         <div className="glass-panel" style={{ padding: '2rem', transition: 'transform 0.3s ease', cursor: 'pointer' }} onClick={() => navigate('/mood')}>
           <Navigation size={48} color="var(--primary)" style={{ marginBottom: '1rem' }} />
           <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{t('home.mood_title')}</h2>

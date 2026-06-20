@@ -263,7 +263,7 @@ export default function WatchParty() {
   const currentMovie = movies[currentIndex];
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', gap: '2rem', height: 'calc(100vh - 150px)' }}>
+    <div className="animate-fade-in watch-party-container" style={{ display: 'flex', gap: '2rem', height: 'calc(100vh - 150px)' }}>
       
       {/* Left: Swipe Area */}
       <div style={{ flex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -305,6 +305,7 @@ export default function WatchParty() {
             <img 
               src={`https://image.tmdb.org/t/p/w500${currentMovie.poster_path}`} 
               alt={currentMovie.title} 
+              className="watch-party-poster"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
             <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '2rem 1.5rem', background: 'linear-gradient(transparent, rgba(0,0,0,0.9))' }}>

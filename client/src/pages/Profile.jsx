@@ -109,7 +109,7 @@ export default function Profile() {
           <p>{t('profile.empty_list')}</p>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 180px), 1fr))', gap: '1.5rem' }}>
           {filteredList.map(movie => (
             <div key={movie.id} className="glass-panel" style={{ padding: '1rem', textAlign: 'center', position: 'relative' }}>
               <img 

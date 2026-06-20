@@ -149,7 +149,7 @@ export default function MoodFinder() {
 
       {loading && <div style={{ textAlign: 'center' }}><h3>{t('mood.searching')}</h3></div>}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))', gap: '2rem' }}>
         {!loading && movies.map(movie => (
           <div key={movie.id} className="glass-panel" style={{ overflow: 'hidden' }}>
             {movie.poster_path ? (
